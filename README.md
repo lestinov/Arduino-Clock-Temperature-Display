@@ -16,24 +16,51 @@ Built with a real-time clock module (DS1307) and an analog temperature sensor (T
 
 | Component | Details |
 |-----------|---------|
-| Arduino (Uno / Nano) | Microcontroller |
+| Arduino Uno R3 | Microcontroller |
 | LCD Display 16x2 | Shows time and temperature |
-| RTC Module DS1307 | Real-time clock, keeps time even when powered off |
-| TMP36 | Analog temperature sensor |
-| Wires + Breadboard | Circuit connections |
+| HW-111 RTC Module | Real-time clock, keeps time even when powered off |
+| TMP36GZ | Analog temperature sensor |
+| Potentiometer | Adjusts LCD contrast |
+| 220Ω resistor | For LCD backlight |
+| Breadboard + jumper wires | Circuit connections |
 
 ---
 
 ## 📐 Wiring
 
-| Component | Arduino Pin |
-|-----------|-------------|
-| LCD RS | 12 |
-| LCD Enable | 11 |
-| LCD D4–D7 | 5, 4, 3, 2 |
-| RTC (SDA) | A4 |
-| RTC (SCL) | A5 |
-| TMP36 (signal) | A0 |
+**LCD Screen:**
+
+| LCD Pin | Connection |
+|---------|------------|
+| VSS | GND |
+| VDD | 5V |
+| V0 | Potentiometer middle pin (other pins to 5V and GND) |
+| RS | Digital pin 12 |
+| RW | GND |
+| E | Digital pin 11 |
+| D4 | Digital pin 5 |
+| D5 | Digital pin 4 |
+| D6 | Digital pin 3 |
+| D7 | Digital pin 2 |
+| A (Anode) | 5V via 220Ω resistor |
+| K (Cathode) | GND |
+
+**HW-111 RTC Module:**
+
+| RTC Pin | Connection |
+|---------|------------|
+| VCC | 5V |
+| GND | GND |
+| SDA | A4 |
+| SCL | A5 |
+
+**TMP36GZ Temperature Sensor:**
+
+| Sensor Pin | Connection |
+|------------|------------|
+| Pin 1 (VCC) | 5V |
+| Pin 2 (Vout) | A0 |
+| Pin 3 (GND) | GND |
 
 The full circuit diagram is included in `Steckplan.fzz` (open with [Fritzing](https://fritzing.org/)).
 
